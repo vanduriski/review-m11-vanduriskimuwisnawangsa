@@ -53,13 +53,56 @@ Pemilihan model NLP perlu mempertimbangkan karakteristik domain data. Untuk mini
 
 ## 8. Uji Coba di Google Colab
 
-**Status: belum dijalankan.**
+**Status: berhasil dijalankan pada 20 Desember 2026.**
 
-Kode acuan: https://github.com/indolem/IndoBERTweet/blob/main/emotion_EmoT/indobertweet.py
+[Notebook Google Colab](https://colab.research.google.com/github/vanduriski/review-m11-vanduriskimuwisnawangsa/blob/main/Uji_Coba_IndoBERTweet_EmoT.ipynb) — adaptasi kode resmi, bukan reproduksi penuh.
 
-Rencana pengujian: membaca dataset resmi, menguji preprocessing dan tokenisasi, melakukan fine-tuning singkat jika sumber daya memungkinkan, serta mengevaluasi hasil pada data validasi. Notebook akan mengadaptasi kode Python resmi agar dapat dijalankan di Colab.
+### Konfigurasi dan hasil
 
-**Notebook:** [Buka di Google Colab](https://colab.research.google.com/github/vanduriski/review-m11-vanduriskimuwisnawangsa/blob/main/Uji_Coba_IndoBERTweet_EmoT.ipynb). Hasil aktual, screenshot, dan dokumentasi kendala akan ditambahkan setelah pengujian. Tidak ada metrik pengujian pribadi yang diklaim pada tahap ini.
+| Parameter | Hasil |
+|---|---|
+| Perangkat | NVIDIA T4 GPU |
+| Dataset asli train / validasi | 3.521 / 440 |
+| Subset train / validasi | 1.000 / 300 |
+| Epoch / batch size | 1 / 16 |
+| Learning rate | 0,00005 |
+| Training step | 63 |
+| Rata-rata training loss akhir | 1,1346 |
+| Accuracy validasi | 72,33% |
+| Macro F1 | 71,97% |
+| Prediksi benar | 217 dari 300 |
+
+| Emosi | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Anger | 0,67 | 0,88 | 0,76 |
+| Fear | 0,80 | 0,73 | 0,77 |
+| Happy | 0,76 | 0,73 | 0,75 |
+| Love | 0,79 | 0,77 | 0,78 |
+| Sadness | 0,60 | 0,50 | 0,55 |
+
+Rata-rata loss turun dari 1,6308 pada step 10 menjadi 1,1346 pada step 63. Kategori sadness masih sulit dikenali: 30 dari 60 contoh benar dan 14 diprediksi sebagai anger.
+
+### Prediksi contoh baru
+
+| Teks | Prediksi | Skor model |
+|---|---|---:|
+| Aku senang sekali hari ini! | happy | 0,372059 |
+| Aku sedih karena kehilangan barang kesayangan. | sadness | 0,772303 |
+| Kesal banget, sudah menunggu lama! | sadness | 0,689042 |
+| Aku takut menghadapi ujian besok. | fear | 0,947590 |
+| Aku sayang keluargaku. | love | 0,393393 |
+
+Empat dari lima contoh sesuai interpretasi emosi yang diharapkan. Kalimat ketiga lebih mengarah pada anger, tetapi diprediksi sadness. Skor softmax bukan jaminan kebenaran. Contoh ini bukan pengukuran akurasi formal.
+
+### Kendala dan analisis
+
+Muncul konflik dependensi huggingface-hub dengan gradio, gradio-client dan diffusers serta peringatan HF_TOKEN. Pengujian dilanjutkan karena impor library berhasil, CUDA aktif, dan model publik dapat diunduh tanpa token. Seluruh sel kode berhasil dijalankan tanpa perubahan konfigurasi.
+
+Macro F1 eksperimen 71,97% berbeda 7,03 poin persentase dari hasil paper 79,0%. Perbandingan ini hanya deskriptif karena subset validasi dan konfigurasi pelatihan berbeda. Pengembangan selanjutnya dapat menggunakan data latih penuh, menambah epoch dengan pemantauan validasi, dan menganalisis kesalahan antarkelas.
+
+### Dokumentasi screenshot
+
+Screenshot aktual pelatihan, evaluasi dan prediksi masih perlu diunggah ke repositori.
 
 ## 9. Sumber
 
