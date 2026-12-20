@@ -59,7 +59,7 @@ Kode acuan: https://github.com/indolem/IndoBERTweet/blob/main/emotion_EmoT/indob
 
 Rencana pengujian: membaca dataset resmi, menguji preprocessing dan tokenisasi, melakukan fine-tuning singkat jika sumber daya memungkinkan, serta mengevaluasi hasil pada data validasi. Notebook akan mengadaptasi kode Python resmi agar dapat dijalankan di Colab.
 
-Link notebook, hasil aktual, screenshot, dan dokumentasi kendala akan ditambahkan setelah pengujian. Tidak ada metrik pengujian pribadi yang diklaim pada tahap ini.
+**Notebook:** [Buka di Google Colab](https://colab.research.google.com/github/vanduriski/review-m11-vanduriskimuwisnawangsa/blob/main/Uji_Coba_IndoBERTweet_EmoT.ipynb). Hasil aktual, screenshot, dan dokumentasi kendala akan ditambahkan setelah pengujian. Tidak ada metrik pengujian pribadi yang diklaim pada tahap ini.
 
 ## 9. Sumber
 
