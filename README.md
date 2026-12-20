@@ -102,7 +102,17 @@ Macro F1 eksperimen 71,97% berbeda 7,03 poin persentase dari hasil paper 79,0%. 
 
 ### Dokumentasi screenshot
 
-Screenshot aktual pelatihan, evaluasi dan prediksi masih perlu diunggah ke repositori.
+**Gambar 1. Pelatihan IndoBERTweet (63 step, rata-rata loss akhir 1,1346).**
+
+![Hasil pelatihan](01-training.png)
+
+**Gambar 2. Evaluasi pada 300 data validasi dan confusion matrix.**
+
+![Hasil evaluasi](02-evaluation.png)
+
+**Gambar 3. Prediksi emosi pada lima contoh teks baru.**
+
+![Hasil prediksi](03-prediction.png)
 
 ## 9. Sumber
 
